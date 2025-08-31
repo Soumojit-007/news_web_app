@@ -1,0 +1,162 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News App</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <h1>📰 Latest News</h1>
+  
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search news...">
+    <button onclick="fetchNews()">Search</button>
+  </div>
+
+  <div id="newsContainer"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced News Hub - 3D Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-particles"></div>
+    <div class="bg-grid"></div>
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-cube">
+            <div class="cube-face front">N</div>
+            <div class="cube-face back">E</div>
+            <div class="cube-face right">W</div>
+            <div class="cube-face left">S</div>
+            <div class="cube-face top"></div>
+            <div class="cube-face bottom"></div>
+        </div>
+        <div class="loading-text">Loading Advanced News Hub...</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="main-title">
+                    <span class="title-3d">NEWS</span>
+                    <span class="title-gradient">HUB</span>
+                </h1>
+                <p class="subtitle">Your Gateway to Advanced Information</p>
+            </div>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <!-- Search Container -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search the world's news..." maxlength="100">
+                    <button onclick="handleSearch()" class="search-button" id="searchButton">
+                        <span class="button-text">SEARCH</span>
+                        <div class="button-glow"></div>
+                    </button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="categories-container">
+                <button class="category-pill active" data-category="general" onclick="selectCategory('general', this)">
+                    <span>🌍 General</span>
+                </button>
+                <button class="category-pill" data-category="technology" onclick="selectCategory('technology', this)">
+                    <span>💻 Technology</span>
+                </button>
+                <button class="category-pill" data-category="business" onclick="selectCategory('business', this)">
+                    <span>💼 Business</span>
+                </button>
+                <button class="category-pill" data-category="sports" onclick="selectCategory('sports', this)">
+                    <span>⚽ Sports</span>
+                </button>
+                <button class="category-pill" data-category="entertainment" onclick="selectCategory('entertainment', this)">
+                    <span>🎬 Entertainment</span>
+                </button>
+                <button class="category-pill" data-category="science" onclick="selectCategory('science', this)">
+                    <span>🔬 Science</span>
+                </button>
+            </div>
+
+            <!-- View Options -->
+            <div class="view-controls">
+                <button class="view-button active" data-view="grid" onclick="changeView('grid', this)">
+                    <span>⊞ Grid</span>
+                </button>
+                <button class="view-button" data-view="list" onclick="changeView('list', this)">
+                    <span>☰ List</span>
+                </button>
+                <button class="view-button" data-view="cards" onclick="changeView('cards', this)">
+                    <span>⊡ Cards</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number" id="totalArticles">0</span>
+                <span class="stat-label">Articles</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="loadTime">0</span>
+                <span class="stat-label">Load Time</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="currentCategory">General</span>
+                <span class="stat-label">Category</span>
+            </div>
+        </div>
+
+        <!-- News Container -->
+        <main class="news-section">
+            <div id="newsContainer" class="news-container grid-view">
+                <!-- News articles will be dynamically inserted here -->
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="load-more-button" onclick="loadMoreNews()">
+                    <span>LOAD MORE NEWS</span>
+                    <div class="button-ripple"></div>
+                </button>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <div class="fab-container">
+            <button class="fab" onclick="scrollToTop()" title="Back to Top">
+                <span>↑</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ❌ Removed duplicate Toast + Error Modal HTML -->
+    <!-- ✅ Now script.js handles showToast() & showErrorModal() dynamically -->
+
+    <script src="./script.js"></script>
+</body>
+</html>
